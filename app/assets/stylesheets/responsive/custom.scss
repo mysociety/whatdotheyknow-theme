@@ -1026,6 +1026,62 @@ div.correspondence {
   }
 }
 
+.preview-acknowledgements {
+  margin: 1.5em 0;
+}
+
+.preview-acknowledgements__title {
+  float: left; // stops the legend sitting on the fieldset border
+  width: 100%;
+  padding: 0;
+  margin-bottom: 1em;
+  font-weight: 600;
+
+  & + * {
+    clear: both;
+  }
+}
+
+.preview-acknowledgements__item {
+  position: relative;
+  padding-left: 2em;
+  margin-bottom: 1em;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  input[type="checkbox"] {
+    position: absolute;
+    left: 0;
+    top: 0.4em;
+  }
+
+  label {
+    font-size: 1em;
+    margin-left: 0 !important;
+  }
+}
+
+.preview-acknowledgements__hint {
+  margin: 0.25em 0 0;
+  color: $color_dark_grey;
+  font-size: 0.875em;
+  line-height: 130%;
+}
+
+// Dims and prevent clicking unless all hidden checkboxes are ticked.
+form:has(.preview-acknowledgements input:invalid) #submit_button {
+  opacity: 0.5;
+  cursor: not-allowed;
+
+  &:hover,
+  &:active {
+    background: $button-bg;
+    color: $color_white;
+  }
+}
+
 .preview_subject,
 .preview_to {
 
