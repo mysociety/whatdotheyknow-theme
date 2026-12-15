@@ -63,7 +63,8 @@ module DataBreachReport
     end
 
     def field_names
-      metadata.dig(:pii_badger, :pivot_table_cache_field_names).flatten.uniq
+      n = metadata.dig(:pii_badger, :pivot_table_cache_field_names)
+      n.nil? ? 'none' : n.flatten.uniq
     end
   end
 
@@ -183,10 +184,16 @@ module DataBreachReport
   end
 
   def self.report(attachment, admin_first_name = '')
-    {
-      to: envelope_to(attachment),
-      subject: envelope_subject(attachment),
-      body: body(attachment, admin_first_name)
-    }
+    if ExcelAnalyzer.content_types.include?(
+         attachment.file_blob&.content_type
+       ) && attachment.metadata
+      {
+        to: envelope_to(attachment),
+        subject: envelope_subject(attachment),
+        body: body(attachment, admin_first_name)
+      }
+    else
+      { }
+    end
   end
 end
