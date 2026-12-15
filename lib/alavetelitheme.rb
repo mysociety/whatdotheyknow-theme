@@ -54,6 +54,7 @@ end
   'school_late_calculator.rb',
   'volunteer_contact_form.rb',
   'data_breach.rb',
+  'data_breach_report.rb',
   'excel_analyzer.rb',
   'authority_only_response_gatekeeper.rb',
   'raw_email_usage.rb',

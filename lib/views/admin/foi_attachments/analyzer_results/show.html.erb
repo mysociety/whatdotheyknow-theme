@@ -1,0 +1,81 @@
+<% @title = "Analyzer results for attachment #{@foi_attachment.id}" %>
+<h1><%= @title %></h1>
+
+<p>Back to <%= link_to 'attachment page',
+                       edit_admin_foi_attachment_path(@foi_attachment) %></p>
+
+<% if ExcelAnalyzer.content_types.include?(@foi_attachment.file_blob&.content_type) %>
+  <div>
+    <%= button_to 'Re-scan for hidden data',
+                  admin_foi_attachment_scan_path(@foi_attachment),
+                  class: 'btn' %>
+    <span class="muted">
+      Re-runs the automated analysis and repopulates the file's metadata.
+    </span>
+  </div>
+<% end %>
+
+<% if ExcelAnalyzer.hidden?(@foi_attachment) %>
+  <div>
+    <%= button_to 'Re-run PII Badger',
+                  admin_foi_attachment_pii_badger_path(@foi_attachment),
+                  class: 'btn' %>
+    <span class="muted">
+      Checks the file for personal data again, then republishes it or sends
+      a new report.
+    </span>
+  </div>
+<% end %>
+
+<h2>Analyzer results</h2>
+<div>
+  <pre>
+  <%= @formatted_metadata %>
+  </pre>
+</div>
+
+<h2>PII Badger results</h2>
+<div>
+  <pre>
+  <%= @formatted_badger_results %>
+  </pre>
+</div>
+
+<p>Back to <%= link_to 'attachment page',
+                       edit_admin_foi_attachment_path(@foi_attachment) %></p>
+
+<h2>Report template</h2>
+
+<%= form_with url: false, class: 'form form-inline' do |f| %>
+  <fieldset class="form-horizontal">
+    <div class="control-group">
+      <%= f.label :to, class: 'control-label' %>
+      <div class="controls">
+        <%= text_field_tag :to,
+                           @breach_report[:to],
+                           size: 80,
+                           class: 'input-xxlarge'%>
+      </div>
+    </div>
+    <div class="control-group">
+      <%= f.label :subject, class: 'control-label' %>
+      <div class="controls">
+        <%= text_field_tag :subject,
+                           @breach_report[:subject],
+                           size: 80,
+                           class: 'input-xxlarge'%>
+      </div>
+    </div>
+    <div class="control-group">
+      <%= f.label :body, class: 'control-label' %>
+
+      <div class="controls">
+        <%= text_area_tag :body,
+                          @breach_report[:body],
+                          rows: 40,
+                          cols: 80,
+                          class: 'span8' %>
+      </div>
+    </div>
+  </fieldset>
+<% end %>
