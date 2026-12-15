@@ -8,15 +8,23 @@ Rails.application.config.before_initialize do
   loader.inflector.inflect("pii_badger_job" => "PIIBadgerJob")
 end
 
-ExcelAnalyzer::PROMINENCE_REASON = 'There might be unwanted data in this' \
-  "file, so it's been hidden while we review it. We won't be able to give " \
-  'more details until then. If you are the requester, you do not need to do ' \
-  'anything. There is no need to email the authority about this error.'
+ExcelAnalyzer::OLD_PROMINENCE_REASON = "We've found a problem with this file," \
+  "so it's been hidden while we review it. We won't be able to give more " \
+  'details until then.'.freeze
+
+ExcelAnalyzer::PROMINENCE_REASON = 'WhatDoTheyKnow has identified hidden data' \
+  " in this file, so it's been hidden while we review it. We won't be able to" \
+  ' give more details until then. If you are the requester, you do not need ' \
+  'to do anything. There is no need to contact WhatDoTheyKnow or the authority.'
+                                   .freeze
 
 def ExcelAnalyzer.hidden?(foi_attachment)
+  reasons = [
+    ExcelAnalyzer::PROMINENCE_REASON,
+    ExcelAnalyzer::OLD_PROMINENCE_REASON
+  ]
   foi_attachment.prominence == 'hidden' &&
-    # FIXME: this will be broken by the change above
-    foi_attachment.prominence_reason == ExcelAnalyzer::PROMINENCE_REASON
+    reasons.include?(foi_attachment.prominence_reason)
 end
 
 ExcelAnalyzer.on_hidden_metadata = ->(attachment_blob, _) do

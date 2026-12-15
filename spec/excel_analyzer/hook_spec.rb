@@ -21,8 +21,10 @@ RSpec.describe 'ExcelAnalyzer on_hidden_metadata hook' do
 
     expect(attachment.prominence).to eq('hidden')
     expect(attachment.prominence_reason).to eq(<<~TXT.squish)
-      We've found a problem with this file, so it's been hidden while we review
-      it. We won't be able to give more details until then.
+      WhatDoTheyKnow has identified hidden data
+       in this file, so it's been hidden while we review it. We won't be able to
+       give more details until then. If you are the requester, you do not need
+      to do anything. There is no need to contact WhatDoTheyKnow or the authority.
     TXT
   end
 
