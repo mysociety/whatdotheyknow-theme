@@ -146,7 +146,7 @@ module DataBreachReport
     str
   end
 
-  def self.body(attachment)
+  def self.body(attachment, admin_first_name)
     <<~TEMPLATE
       Dear team,
 
@@ -167,10 +167,10 @@ module DataBreachReport
         1. Create a clean copy containing only the information you intend to disclose.
         2. Check it: in Excel, go to File > Info > Check for Issues > Inspect Document.
         3. Write a NEW email to #{attachment.info_request.incoming_email} and attach only the clean file. Do not forward or reply to this message. Your email may be published.
-        4. Separately, email team@whatdotheyknow.com to tell us you have sent it.
+        4. Separately, email #{AlaveteliConfiguration.contact_email} to tell us you have sent it.
 
       Option 2: You intended to release all of the data
-        Email team@whatdotheyknow.com ONLY, confirming that you are happy for us to publish the original file.
+        Email #{AlaveteliConfiguration.contact_email} ONLY, confirming that you are happy for us to publish the original file.
 
       Important: please do not copy the request email address into messages to us. Anything sent to the request address (#{attachment.info_request.incoming_email}) will be published on our website, including any quoted emails below your message.
 
@@ -178,15 +178,15 @@ module DataBreachReport
 
       Kind regards,
 
-      Gareth
+      #{admin_first_name}
     TEMPLATE
   end
 
-  def self.report(attachment)
+  def self.report(attachment, admin_first_name = '')
     {
       to: envelope_to(attachment),
       subject: envelope_subject(attachment),
-      body: body(attachment)
+      body: body(attachment, admin_first_name)
     }
   end
 end

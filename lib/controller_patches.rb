@@ -10,7 +10,10 @@ Rails.application.config.after_initialize do
 
       @formatted_metadata = JSON.pretty_generate(metadata)
       @formatted_badger_results = JSON.pretty_generate(pii_badger_results)
-      @breach_report = DataBreachReport.report(@foi_attachment)
+      @breach_report = DataBreachReport.report(
+        @foi_attachment,
+        current_user.name.split(' ')[0]
+      )
     end
 
     private

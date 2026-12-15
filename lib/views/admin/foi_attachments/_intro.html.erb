@@ -9,9 +9,8 @@
 </ul>
 
 <% if ExcelAnalyzer.content_types.include?(@foi_attachment.file_blob&.content_type) %>
-  <h3>Analyzer</h3>
   <p>
-    <%= link_to 'View',
+    <%= link_to 'Analyzer Results',
                 admin_foi_attachment_analyzer_results_path(foi_attachment),
                 class: 'btn' %>
     <span class="muted">
