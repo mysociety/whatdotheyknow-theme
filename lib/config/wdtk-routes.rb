@@ -163,6 +163,10 @@ Rails.application.routes.draw do
 
   # ANALYZER
 
+  get '/admin/attachments/:foi_attachment_id/analyzer' =>
+         'admin/foi_attachments/analyzer_results#show',
+       as: :admin_foi_attachment_analyzer_results
+
   # Re-run ExcelAnalyzer analysis on an attachment from the admin UI
   post '/admin/attachments/:foi_attachment_id/scan' =>
          'excel_analyzer/scans#create',

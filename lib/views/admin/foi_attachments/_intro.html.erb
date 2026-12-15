@@ -8,25 +8,14 @@
   <li class="active">Attachment: <%= both_links(foi_attachment) %></li>
 </ul>
 
-<% if ExcelAnalyzer.content_types.include?(foi_attachment.file_blob&.content_type) %>
-  <div>
-    <%= button_to 'Re-scan for hidden data',
-                  admin_foi_attachment_scan_path(foi_attachment),
-                  class: 'btn' %>
+<% if ExcelAnalyzer.content_types.include?(@foi_attachment.file_blob&.content_type) %>
+  <h3>Analyzer</h3>
+  <p>
+    <%= link_to 'View',
+                admin_foi_attachment_analyzer_results_path(foi_attachment),
+                class: 'btn' %>
     <span class="muted">
-      Re-runs the automated analysis and repopulates the file's metadata.
+      View Excel analyzer results page
     </span>
-  </div>
-<% end %>
-
-<% if ExcelAnalyzer.hidden?(foi_attachment) %>
-  <div>
-    <%= button_to 'Re-run PII Badger',
-                  admin_foi_attachment_pii_badger_path(foi_attachment),
-                  class: 'btn' %>
-    <span class="muted">
-      Checks the file for personal data again, then republishes it or sends
-      a new report.
-    </span>
-  </div>
+  </p>
 <% end %>

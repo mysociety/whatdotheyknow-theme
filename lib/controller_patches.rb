@@ -1,5 +1,39 @@
 # Please arrange overridden classes alphabetically.
 Rails.application.config.after_initialize do
+  class Admin::FoiAttachments::AnalyzerResultsController < AdminController
+    before_action :set_foi_attachment, :set_incoming_message, :set_info_request
+    before_action :check_info_request
+
+    def show
+      pii_badger_results = @foi_attachment.metadata[:pii_badger]
+      metadata = @foi_attachment.metadata.except(:pii_badger)
+
+      @formatted_metadata = JSON.pretty_generate(metadata)
+      @formatted_badger_results = JSON.pretty_generate(pii_badger_results)
+      @breach_report = DataBreachReport.report(@foi_attachment)
+    end
+
+    private
+
+    def set_foi_attachment
+      @foi_attachment = FoiAttachment.find(params[:foi_attachment_id])
+    end
+
+    def set_incoming_message
+      @incoming_message = @foi_attachment&.incoming_message
+    end
+
+    def set_info_request
+      @info_request = @incoming_message&.info_request
+    end
+
+    def check_info_request
+      return if can? :admin, @info_request
+
+      raise ActiveRecord::RecordNotFound
+    end
+  end
+
   class LearnController < ApplicationController
     def index; end
     def understanding_rights; end

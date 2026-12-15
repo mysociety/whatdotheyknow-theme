@@ -50,6 +50,10 @@ Rails.configuration.to_prepare do
     yahoo.co.uk
   ]
 
+  FoiAttachment.class_eval do
+    admin_columns exclude: %i[metadata]
+  end
+
   InfoRequest.class_eval do
     def email_subject_request(opts = {})
       html = opts.fetch(:html, true)
