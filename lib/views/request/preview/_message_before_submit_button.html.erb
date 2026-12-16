@@ -13,7 +13,8 @@
     I understand that my request and my name will be made public
     </label>
     <p class="preview-acknowledgements__hint" id="acknowledge_public_hint">
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+    Your request, your name and any response will be published on WhatDoTheyKnow permanently, and can be found by search engines.
+    <%= link_to 'Find out more', help_privacy_path(anchor: 'consequences_making_a_request'), target: '_blank', rel: 'noopener' %>
     </p>
 </div>
 
@@ -24,7 +25,8 @@
     I have not included sensitive personal information
     </label>
     <p class="preview-acknowledgements__hint" id="acknowledge_no_personal_info_hint">
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+    Don't include contact details, or information about the health or personal circumstances of yourself or anyone else. Everything you write will be published.
+    <%= link_to 'Find out more', help_privacy_path(anchor: 'request'), target: '_blank', rel: 'noopener' %>
     </p>
 </div>
 
@@ -35,8 +37,11 @@
     I'm not asking for my own personal information
     </label>
     <p class="preview-acknowledgements__hint" id="acknowledge_not_own_info_hint">
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+    Requests for information about yourself must be made privately as a Subject Access Request, directly to the authority, not on WhatDoTheyKnow.
+    <%= link_to 'Find out more', help_reasons_path(anchor: 'data_protection'), target: '_blank', rel: 'noopener' %>
     </p>
 </div>
+
+<p class="preview-acknowledgements__hint">Please also read our <%= link_to 'house rules', help_house_rules_path, target: '_blank', rel: 'noopener' %> before sending your request.</p>
 </fieldset>
 <% end %>
