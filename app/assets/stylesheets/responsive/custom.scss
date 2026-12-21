@@ -1065,6 +1065,10 @@ input#reedit_button {
   }
 }
 
+.request-tabs {
+  --request-tabs-active-bg: #{$body-bg};
+}
+
 /* Status lines and icons */
 
 .icon_waiting_classification,
