@@ -1,3 +1,13 @@
+function contentIsRead(scrollHeight, scrollTop, clientHeight) {
+    // Height is still 0 before layout. That is not "already at the end":
+    // if we recorded it as read, the button would stay disabled once the
+    // rules were actually drawn and no scroll event followed.
+    if (!clientHeight) {
+        return false;
+    }
+    return scrollHeight - (scrollTop + clientHeight) <= 10;
+}
+
 document.addEventListener('DOMContentLoaded', function() {
     const container = document.querySelector('.js-read-container');
     const button = document.querySelector('.js-read-container-continue-button');
@@ -37,8 +47,8 @@ document.addEventListener('DOMContentLoaded', function() {
         const scrollHeight = container.scrollHeight;
         const clientHeight = container.clientHeight;
 
-        // Check if scrolled to bottom (with 10px tolerance)
-        if (scrollHeight - (scrollTop + clientHeight) <= 10) {
+        // Scrolled to the bottom, or the rules fit without scrolling.
+        if (contentIsRead(scrollHeight, scrollTop, clientHeight)) {
             if (!hasScrolledToBottom) {
                 hasScrolledToBottom = true;
 
@@ -62,8 +72,15 @@ document.addEventListener('DOMContentLoaded', function() {
         checkScroll();
     });
 
-    // Check initial state
+    // Check initial state, then again once layout has a real height.
+    // On a phone the first measurement can run before the box is drawn.
+    // If the rules then fit on screen, no scroll event ever arrives and
+    // the continue button stays disabled.
     setTimeout(checkScroll, 100);
+    window.addEventListener('load', checkScroll);
+    if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(checkScroll).observe(container);
+    }
 
     // Prevent link click when disabled
     button.addEventListener('click', function(e) {
